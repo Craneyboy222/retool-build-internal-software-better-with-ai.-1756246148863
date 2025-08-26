@@ -1,0 +1,80 @@
+/* Logging configuration */
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fluentd-config
+  namespace: logging
+  labels:
+    k8s-app: fluentd-logging
+  data:
+    fluent.conf: |
+      <source>
+        @type tail
+        path /var/log/containers/*.log
+        pos_file /var/log/fluentd-containers.log.pos
+        tag kubernetes.*
+        <parse>
+          @type json
+        </parse>
+      </source>
+
+      <match kubernetes.**>
+        @type elasticsearch
+        host elasticsearch-logging
+        port 9200
+        logstash_format true
+        include_tag_key true
+        tag_key @log_name
+        flush_interval 5s
+      </match>
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fluentd-logging
+  namespace: logging
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      k8s-app: fluentd-logging
+  template:
+    metadata:
+      labels:
+        k8s-app: fluentd-logging
+    spec:
+      containers:
+      - name: fluentd
+        image: fluent/fluentd:v1.11-debian-1
+        resources:
+          limits:
+            memory: 200Mi
+            cpu: 100m
+          requests:
+            memory: 200Mi
+            cpu: 100m
+        volumeMounts:
+        - name: varlog
+          mountPath: /var/log
+        - name: config-volume
+          mountPath: /fluentd/etc
+      volumes:
+      - name: varlog
+        hostPath:
+          path: /var/log
+      - name: config-volume
+        configMap:
+          name: fluentd-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch-logging
+  namespace: logging
+spec:
+  ports:
+  - port: 9200
+    protocol: TCP
+    targetPort: 9200
+  selector:
+    k8s-app: elasticsearch-logging

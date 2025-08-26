@@ -1,0 +1,10 @@
+{
+  "aiModels": {
+    "default": "TensorFlow",
+    "availableModels": ["TensorFlow", "PyTorch"]
+  },
+  "dataProcessing": {
+    "batchSize": 32,
+    "numEpochs": 10
+  }
+}

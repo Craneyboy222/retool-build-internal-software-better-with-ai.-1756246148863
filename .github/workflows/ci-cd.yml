@@ -1,0 +1,36 @@
+name: CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+    - name: Set up Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '14'
+    - name: Install dependencies
+      run: npm install
+    - name: Run tests
+      run: npm test
+    - name: Build Docker image
+      run: |
+        docker build -t myregistry.com/enterprise-app/frontend:latest ./frontend
+        docker build -t myregistry.com/enterprise-app/backend:latest ./backend
+        docker build -t myregistry.com/enterprise-app/ai:latest ./ai
+    - name: Push Docker image
+      run: |
+        echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin myregistry.com
+        docker push myregistry.com/enterprise-app/frontend:latest
+        docker push myregistry.com/enterprise-app/backend:latest
+        docker push myregistry.com/enterprise-app/ai:latest
+    - name: Deploy to Kubernetes
+      uses: actions/deploy-kubernetes@v1
+      with:
+        manifests: "k8s/deployment.yaml"
+        kubeconfig: ${{ secrets.KUBECONFIG }}

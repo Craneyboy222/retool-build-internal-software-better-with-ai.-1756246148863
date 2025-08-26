@@ -1,0 +1,40 @@
+{
+  "name": "enterprise-tool-builder",
+  "version": "1.0.0",
+  "description": "A platform for building internal tools with drag-and-drop interfaces and AI integration.",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "ts-node src/index.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "start-server": "node dist/app.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@auth0/auth0-spa-js": "^1.19.0",
+    "@reduxjs/toolkit": "^1.8.0",
+    "axios": "^0.27.2",
+    "express": "^4.18.1",
+    "jsonwebtoken": "^8.5.1",
+    "next": "^12.1.5",
+    "pg": "^8.7.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "redux": "^4.2.0",
+    "redux-thunk": "^2.4.1",
+    "socket.io": "^4.5.1",
+    "typescript": "^4.7.4"
+  },
+  "devDependencies": {
+    "@types/jest": "^27.4.1",
+    "@types/node": "^17.0.42",
+    "@types/react": "^18.0.14",
+    "@types/react-dom": "^18.0.5",
+    "@types/express": "^4.17.13",
+    "ts-jest": "^27.1.4",
+    "ts-node": "^10.8.1",
+    "typescript": "^4.7.4"
+  },
+  "author": "Enterprise Software Team",
+  "license": "MIT"
+}

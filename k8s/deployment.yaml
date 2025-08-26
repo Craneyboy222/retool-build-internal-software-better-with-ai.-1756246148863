@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enterprise-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: enterprise-app
+  template:
+    metadata:
+      labels:
+        app: enterprise-app
+    spec:
+      containers:
+      - name: frontend
+        image: myregistry.com/enterprise-app/frontend:latest
+        ports:
+        - containerPort: 80
+      - name: backend
+        image: myregistry.com/enterprise-app/backend:latest
+        ports:
+        - containerPort: 3000
+      - name: ai
+        image: myregistry.com/enterprise-app/ai:latest
+        ports:
+        - containerPort: 5000
+      imagePullSecrets:
+      - name: myregistrykey
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: enterprise-app-service
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: enterprise-app

@@ -1,0 +1,13 @@
+{
+  "roleBasedAccessControl": true,
+  "subscriptionModel": "tiered",
+  "featureToggles": {
+    "aiAnalysis": true,
+    "realTimeCollaboration": true
+  },
+  "security": {
+    "enableCORS": true,
+    "strictTransportSecurity": true,
+    "contentSecurityPolicy": "default-src 'self'"
+  }
+}
